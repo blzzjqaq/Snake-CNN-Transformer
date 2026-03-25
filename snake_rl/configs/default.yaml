@@ -1,0 +1,48 @@
+# =============================================================
+# default.yaml — 环境与全局公共配置
+# 所有实验配置文件均可覆盖此处的字段
+# =============================================================
+
+# ---------------------------
+# 环境 (Environment)
+# ---------------------------
+env:
+  grid_size: 8            # 网格边长（8x8）
+  num_channels: 7         # 观测通道数：蛇头 / 蛇身 / 食物 / 4个方向 one-hot
+  num_actions: 3          # 动作数：直行 / 左转 / 右转
+  max_steps_per_episode: 200   # 单局最大步数（防止蛇原地打转）
+  reward_eat:   10.0      # 吃到食物的奖励
+  reward_die:  -12.0      # 碰撞死亡的惩罚
+  reward_step:  -0.02     # 每步的默认奖励
+  reward_closer: 0.05     # 朝食物更近时的 shaping 奖励
+  reward_farther: -0.05   # 远离食物时的 shaping 惩罚
+  reward_truncated: -1.0  # 长时间未吃到食物被截断时的惩罚
+
+# ---------------------------
+# 渲染 (Rendering)
+# ---------------------------
+render:
+  enabled: false          # 训练时默认关闭渲染
+  mode: human             # human | rgb_array
+  fps: 10                 # 渲染帧率
+  cell_size: 64           # 每格像素大小（px）
+
+# ---------------------------
+# 可复现性 (Reproducibility)
+# ---------------------------
+seed: 42
+
+# ---------------------------
+# 硬件 (Hardware)
+# ---------------------------
+device: auto              # auto | cpu | cuda
+
+# ---------------------------
+# 日志 & 保存 (Logging & Saving)
+# ---------------------------
+logging:
+  log_dir: runs
+  save_dir: checkpoints
+  save_every_episodes: 500    # 每隔多少 episode 保存一次检查点
+  log_every_episodes: 10      # 每隔多少 episode 打印一次日志
+  use_tensorboard: true

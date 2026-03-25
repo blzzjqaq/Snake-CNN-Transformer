@@ -1,0 +1,11 @@
+# Snake RL — Python 依赖列表
+# 安装命令: pip install -r requirements.txt
+
+numpy>=1.24.0
+torch>=2.0.0
+pygame>=2.4.0
+matplotlib>=3.7.0
+gymnasium>=0.29.0
+pyyaml>=6.0
+pytest>=7.4.0
+tensorboard>=2.13.0

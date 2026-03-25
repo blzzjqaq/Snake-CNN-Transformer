@@ -1,0 +1,46 @@
+# =============================================================
+# cnn_dqn.yaml — CNN + DQN baseline 训练超参数配置
+# 此文件的字段会覆盖 default.yaml 中的同名字段
+# =============================================================
+
+defaults:
+  - default
+
+env:
+  reward_eat: 10.0
+  reward_die: -12.0
+  reward_step: -0.02
+  reward_closer: 0.05
+  reward_farther: -0.05
+  reward_truncated: -1.0
+
+model:
+  name: CnnDQN
+  in_channels: 7
+  num_actions: 3
+  hidden_dim: 128
+  dueling: false
+
+train:
+  num_episodes: 5000
+  warmup_steps: 1000
+  learn_every_steps: 1
+  grad_clip: 10.0
+
+optimizer:
+  type: Adam
+  lr: 0.001
+  weight_decay: 0.0
+
+dqn:
+  gamma: 0.99
+  batch_size: 64
+  buffer_size: 20000
+  target_update_freq: 200
+  double_dqn: true
+  dueling: false
+
+exploration:
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  epsilon_decay: 0.9995
