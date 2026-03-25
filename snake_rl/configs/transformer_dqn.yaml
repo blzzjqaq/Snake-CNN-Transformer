@@ -1,0 +1,43 @@
+# =============================================================
+# transformer_dqn.yaml — CNN + Transformer + DQN 训练超参数配置
+# 此文件的字段会覆盖 default.yaml 中的同名字段
+# =============================================================
+
+defaults:
+  - default
+
+model:
+  name: CnnTransformerDQN
+  in_channels: 7
+  num_actions: 3
+  sequence_length: 3
+  d_model: 64
+  nhead: 4
+  num_layers: 1
+  dim_feedforward: 128
+  dropout: 0.0
+  pooling: last
+
+train:
+  num_episodes: 5000
+  warmup_steps: 3000
+  learn_every_steps: 1
+  grad_clip: 5.0
+
+optimizer:
+  type: Adam
+  lr: 0.0003
+  weight_decay: 0.0
+
+dqn:
+  gamma: 0.97
+  batch_size: 128
+  buffer_size: 20000
+  target_update_freq: 500
+  double_dqn: true
+  dueling: false
+
+exploration:
+  epsilon_start: 1.0
+  epsilon_end: 0.10
+  epsilon_decay: 0.9998
